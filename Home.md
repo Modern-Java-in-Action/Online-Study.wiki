@@ -7,8 +7,8 @@
 - [CHAP 04 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04)
 
 ## 3주차
-- [CHAP 03 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
-- [CHAP 04 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP06)
+- [CHAP 05 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
+- [CHAP 06 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP06)
 
 
 
