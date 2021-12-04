@@ -1,6 +1,6 @@
 ## [Wiki Home](https://github.com/Modern-Java-in-Action/Online-Study/wiki)
 - [CHAP01](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP01) (역사)
-- [CHAP02](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP02) (동적 파라미터화)
+- [CHAP02](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP02) (동작 파라미터화)
 - [CHAP03](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP03) (람다)
 - [CHAP04](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04) (스트림 소개)
 - [CHAP05](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05) (스트림 활용)
