@@ -4,7 +4,7 @@
 
 2장에서는 이러한 동작 파라미터화가 왜 필요한지를 설명한다. 자바8 이후로 동작 파라미터화를 어떻게 하는지, 이를테면 람다표현식과 메서드 직접참조는 3장에서 구체적으로 다룬다.
 
-> **메서드** : 클래스에 종속된 동작
+> **메서드** : 클래스에 종속된 동작  
 > **함수** : 클래스에 종속되지 않은 동작
 
   
@@ -202,13 +202,17 @@ public class Coordinate{
 List<Apple> result = filterApples(inventory, (Apple apple) -> RED.equals(apple.getColor()));
 ```
 
-이러한 표현식을 람다라고 한다. 종류는 아래와 같이 두 가지가 있는데, 람다는 인자, 화살표, 몸체로 구성되어 있다.
+이러한 표현식을 람다라고 한다. 종류는 아래와 같이 두 가지가 있는데, 람다는 인자, 화살표, 몸체로 구성되어 있다. 구체적인 사용법은 3장에서 다룬다.
 
 - `(인자) -> expression` : 괄호 안 인자를 전달받아 화살표 뒤의 표현식을 수행하고 그 결과값을 반환한다는 의미이다. 표현식은`System.out.println`과 같이 `void`를 반환하는 경우도 있다.
 
 - `(인자) -> { statements; }` : 괄호 안 인자를 전달받아 화살표 뒤 중괄호 안의 문장을 수행한다는 의미이다. 반환값이 있다면 `return`을 사용해 명시적으로 표시해주어야 한다. 
 
-람다 표현식의 사용법은 3장에서 다룬다.
+> **표현식**(expression): 식을 처리하면 '하나의 값'을 반환. 이를테면 `int variable = 0`과 같은 할당식은 성공시 int를 반환하는 표현식이며, `System.out.println(variable)`은 Void를 반환하는 표현식이다.
+>
+> **문장**(statements): 할당식, 변수 증감(`++` `--`), 메서드 호출, 객체 생성, 제어문 등 수행할 작업의 한 단위이다. 일부 문장은 `;` 없이 표현식으로 사용할 수도 있다.
+>
+> 출처 : [Expressions, Statements, and Blocks (The Java™ Tutorials > Learning the Java Language > Language Basics) (oracle.com)](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html)
 
   
 
@@ -232,3 +236,14 @@ public static <T> List<T> filter(List<T> list, Predicate<T> p){
 List<Apple> redApples = filter(inventory, (Apple apple)-> RED.equals(apple.getColor()));
 List<Integer> evenNumbers = filter(numbers, (Integer i) -> i%2==0);
 ```
+
+  
+
+## 정리 : 자바에서 동작을 파라미터화하는 방법
+
+- 프리디케이트 인터페이스를 구현한 객체를 전달
+- 익명 클래스로 감싸 함수를 전달
+- 람다식을 전달
+- 제네릭을 사용
+
+결론, '동작'을 추상화해 매개인자로 '전달' 받음
