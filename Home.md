@@ -1,4 +1,4 @@
-## [질문 정리](https://github.com/Modern-Java-in-Action/Online-Study/wiki/questions)
+- [질문 정리](https://github.com/Modern-Java-in-Action/Online-Study/wiki/questions)
 
 ## 1주차
 - [CHAP 01 - 자바 8, 9, 10 그리고 11에는 무슨일이 일어나고 있는가? @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP01)
