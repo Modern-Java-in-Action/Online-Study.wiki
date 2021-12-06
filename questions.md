@@ -1,4 +1,4 @@
-## 익명클래스와 this키워드 스코프문제
+## 익명클래스와 this키워드 스코프 @박태영
 
 ```java
 public static class MeaningOfThis {
