@@ -176,7 +176,7 @@ public class Dish {
   // [pork, beef, chicken]
 ```
 
-![](../../../assets/images/books/modernJavaInAction/introStream/stream1.png)
+![](https://github.com/jeongcode/jeongcode.github.io/blob/master/assets/images/books/modernJavaInAction/introStream/stream1.png)
 
 1. menu에 `stream()` 메서드를 호출해서 스트림을 얻었다.
     - **데이터 소스**는 요리 리스트다.
@@ -262,7 +262,7 @@ List<String> innerIterNames = menu.stream()
                                   .collect(toList());
 ```
 
-![](../../../assets/images/books/modernJavaInAction/introStream/innerouterIter.png)
+![](https://github.com/jeongcode/jeongcode.github.io/blob/master/assets/images/books/modernJavaInAction/introStream/innerouterIter.png)
 
 ***
 
