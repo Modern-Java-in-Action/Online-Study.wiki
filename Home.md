@@ -6,7 +6,7 @@
 
 ## 2주차
 - [CHAP 03 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP03)
-- [CHAP 04 스트림 소개 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04)
+- [CHAP 04 - 스트림 소개 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04)
 
 ## 3주차
 - [CHAP 05 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
