@@ -5,7 +5,7 @@
 - [CHAP 02 - 동작 파라미터화 코드 전달하기 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP02)
 
 ## 2주차
-- [CHAP 03 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP03)
+- [CHAP 03 @양지웅](https://receptive-tempo-0e5.notion.site/0877a3b777bb4b088109502c2888a328)
 - [CHAP 04 - 스트림 소개 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04)
 
 ## 3주차
