@@ -9,7 +9,7 @@
 - [CHAP 04 - 스트림 소개 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP04)
 
 ## 3주차
-- [CHAP 05 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
+- [CHAP 05 스트림 활용 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
 - [CHAP 06 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP06)
 
 
