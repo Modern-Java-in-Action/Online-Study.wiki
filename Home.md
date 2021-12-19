@@ -12,6 +12,10 @@
 - [CHAP 05 스트림 활용 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP05)
 - [CHAP 06 스트림으로 데이터 수집 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP06-%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%88%98%EC%A7%91)
 
+## 4주차
+- [CHAP 07 - 병렬 데이터 처리와 성능 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP07)
+- [CHAP 08 - 컬렉션 API 개선 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP08)
+
 
 
 
