@@ -35,6 +35,73 @@
 
 ​    
 
+## 개요
+
+- 자바 9는 적은 원소를 포함하며 바꿀 수 없는 리스트, 집합, 맵을 쉽게 만들 수 있도록 List.of, Set.of, Map.of, Map.ofEntries 등 컬렉션 팩토리를 지원한다.
+- List 인터페이스에서 removeIf, replaceAll, sort 세 가지 디폴트 메서드를 지원한다.
+- Set 인터페이스는 removeIf 디폴트 메서드를 지원한다.
+- Map 인터페이스는 자주 사용하는 패턴과 버그를 방지할 수 있도록 다양한 디폴트 메서드를 지원한다.
+- ConcurrentHashMap은 Map에서 상속받은 새 디폴트 메서드를 지원함과 동시에 스레드 안전성도 제공한다.
+
+| 구분              | 메서드                  | 설명                                                         |
+| ----------------- | ----------------------- | ------------------------------------------------------------ |
+| 공통              | List.of, Set.of, Map.of | 바꿀 수 없는 리스트/집합/맵 객체를 생성한다.                 |
+| 리스트/집합       | removeIf                | 프리디케이트를 만족하는 요소를 제거                          |
+|                   | replaceAll              | UnaryOperator 함수로 요소를 바꿈                             |
+|                   | sort                    | 정렬                                                         |
+| 맵                | forEach                 | Biconsumer를 넘겨 키와 값을 반복하여 처리                    |
+|                   | sorted                  | 정렬                                                         |
+|                   | getOrDefault            | 찾으려는 키가 존재하지 않을때 반환할 기본값을 지정           |
+|                   | computeIfAbsent         | 제공된 키에 해당하는 값이 없으면, 키로 새 값을 계산하고 맵에 추가 |
+|                   | computeIfPresent        | 제공된 키에 해당하는 값이 있으면, 키를 이용해 새 값을 계산하고 변경 |
+|                   | compute                 | 제공된 키로 새 값을 계산하고 저장                            |
+|                   | remove                  | 키/값을 인자로 받아 해당되는 데이터를 삭제                   |
+|                   | replaceAll              | BiFunction을 적용한 결과로 각 항목의 값을 교체               |
+|                   | replace                 | 키가 존재하면 맵의 값을 바꿈                                 |
+|                   | merge                   | 키, 값, 키 중복시 처리할 BiFunctino을 인자로 넘긺            |
+| ConcurrentHashMap | forEach                 | 키/값 쌍에 주어진 액션을 실행                                |
+|                   | reduce                  | 모든 키/값 쌍을 제공된 리듀스 함수를 이용해 합침             |
+|                   | search                  | null 아닌 값을 반환할 때까지 키/값에 함수를 적용             |
+|                   | mappingCount            | long을 반환(기존 size는 int)                                 |
+|                   | keySet                  | 키값을 집합으로 변환, 집합/맵은 서로 변경사항이 동기화됨     |
+
+
+
+## 예제 데이터 만들기
+
+maven 프로젝트에서 pom.xml에 아래와 같이 의존성을 추가한다.
+
+```java
+<dependency>
+    <groupId>org.openjdk.jmh</groupId>
+    <artifactId>jmh-generator-annprocess</artifactId>
+    <version>1.17.4</version>
+</dependency>
+```
+
+Faker 객체를 생성해 임의의 데이터를 생성할 수 있다.
+
+```java
+Faker faker = new Faker();
+documents = new HashMap<>();
+
+for(int i=0; i<10; i++){
+    documents.put(faker.dune().character(), faker.dune().planet());
+}
+
+documents.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEachOrdered(System.out::println);
+documents.forEach((name, address)->System.out.println(name+" : "+address));
+System.out.println(documents.getOrDefault("Chani", "NOT_FOUND_CHANI"));
+```
+
+지원하는 데이터셋 : 주소, 이름, 항공기, 코인, 고양이, 색 등 82종
+
+[DiUS/java-faker: Brings the popular ruby faker gem to Java (github.com)](https://github.com/DiUS/java-faker)
+
+[java faker 로 테스트 데이타 만들기 (lesstif.com)](https://www.lesstif.com/java/java-faker-48988763.html)
+
+  
+
 ## 8.1 컬렉션 팩토리
 
 - Arrays.asList로 만든 리스트는 데이터가 final 배열에 담겨 있다. 
@@ -264,6 +331,7 @@ while(iterator.hasNext()){
         movies.entrySet().removeIf(e -> e.getValue()<10);
     </code>
 </details>
+
 
 ​    
 
@@ -562,38 +630,6 @@ System.out.println(keySet.size());
 ```
 
   
-
-## 요약
-
-- 자바 9는 적은 원소를 포함하며 바꿀 수 없는 리스트, 집합, 맵을 쉽게 만들 수 있도록 List.of, Set.of, Map.of, Map.ofEntries 등 컬렉션 팩토리를 지원한다.
-- List 인터페이스에서 removeIf, replaceAll, sort 세 가지 디폴트 메서드를 지원한다.
-- Set 인터페이스는 removeIf 디폴트 메서드를 지원한다.
-- Map 인터페이스는 자주 사용하는 패턴과 버그를 방지할 수 있도록 다양한 디폴트 메서드를 지원한다.
-- ConcurrentHashMap은 Map에서 상속받은 새 디폴트 메서드를 지원함과 동시에 스레드 안전성도 제공한다.
-
-  
-
-| 구분              | 메서드                  | 설명                                                         |
-| ----------------- | ----------------------- | ------------------------------------------------------------ |
-| 공통              | List.of, Set.of, Map.of | 바꿀 수 없는 리스트/집합/맵 객체를 생성한다.                 |
-| 리스트/집합       | removeIf                | 프리디케이트를 만족하는 요소를 제거                          |
-|                   | replaceAll              | UnaryOperator 함수로 요소를 바꿈                             |
-|                   | sort                    | 정렬                                                         |
-| 맵                | forEach                 | Biconsumer를 넘겨 키와 값을 반복하여 처리                    |
-|                   | sorted                  | 정렬                                                         |
-|                   | getOrDefault            | 찾으려는 키가 존재하지 않을때 반환할 기본값을 지정           |
-|                   | computeIfAbsent         | 제공된 키에 해당하는 값이 없으면, 키로 새 값을 계산하고 맵에 추가 |
-|                   | computeIfPresent        | 제공된 키에 해당하는 값이 있으면, 키를 이용해 새 값을 계산하고 변경 |
-|                   | compute                 | 제공된 키로 새 값을 계산하고 저장                            |
-|                   | remove                  | 키/값을 인자로 받아 해당되는 데이터를 삭제                   |
-|                   | replaceAll              | BiFunction을 적용한 결과로 각 항목의 값을 교체               |
-|                   | replace                 | 키가 존재하면 맵의 값을 바꿈                                 |
-|                   | merge                   | 키, 값, 키 중복시 처리할 BiFunctino을 인자로 넘긺            |
-| ConcurrentHashMap | forEach                 | 키/값 쌍에 주어진 액션을 실행                                |
-|                   | reduce                  | 모든 키/값 쌍을 제공된 리듀스 함수를 이용해 합침             |
-|                   | search                  | null 아닌 값을 반환할 때까지 키/값에 함수를 적용             |
-|                   | mappingCount            | long을 반환(기존 size는 int)                                 |
-|                   | keySet                  | 키값을 집합으로 변환, 집합/맵은 서로 변경사항이 동기화됨     |
 
 
 
