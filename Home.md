@@ -20,7 +20,7 @@
 - [CHAP 09 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09)
 - [CHAP 10 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10)
 
-## 3주차
+## 6주차
 - [CHAP 11 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11)
 - [CHAP 12 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
 
