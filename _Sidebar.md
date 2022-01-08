@@ -8,6 +8,6 @@
 - [CHAP07](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP07) (병렬 데이터 처리와 성능)
 - [CHAP08](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP08) (컬렉션 API 개선)
 - [CHAP09](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09) (리팩토링, 테스팅, 디버깅)
-- [CHAP10](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10) (람다를 이용한 도메인 전용용어)
+- [CHAP10](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10) (람다 이용한 도메인 전용용어)
 - [CHAP11](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11) (null대신 Optional 클래스)
 - [CHAP12](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12) (새로운 날짜와 시간 API)
