@@ -1,3 +1,78 @@
+# 람다 표현식 , 익명 클래스 , 내부 클래스 지역 변수 참조
+
+
+## 1.
+
+```java
+    private static void run(){
+        int baseNumber = 10;
+
+        // 람다 표현식 지역 변수 참조
+        IntConsumer printInt = (i) -> {
+            System.out.println("람다 표현식 지역 변수 참조 : " + (i + baseNumber));
+        };
+        printInt.accept(10);
+
+
+        // 익명 클래스에서 지역 변수 참조
+        Consumer<Integer> test2 = new Consumer<Integer>() {
+            @Override
+            public void accept(Integer integer) {
+                System.out.println("익명 클래스에서 지역 변수 참조 : " + (integer + baseNumber));
+            }
+        };
+        test2.accept(10);
+
+        // 내부 클래스에서 지역 변수 참조
+        class LocalClass{
+            void printBaseNumber(int value){
+                System.out.println("내부(로컬) 클래스에서 지역 변수 참조 : " + (value + baseNumber));
+            }
+        }
+        LocalClass test3 = new LocalClass();
+        test3.printBaseNumber(10);
+    }
+```
+
+## 2.
+
+```java
+    private static void run(){
+        int baseNumber = 10;
+
+        // 람다 표현식 지역 변수 참조
+        IntConsumer printInt = (i) -> {
+            int baseNumber = 90;
+            System.out.println("람다 표현식 지역 변수 참조 : " + (i + baseNumber));
+        };
+        printInt.accept(10);
+
+
+        // 익명 클래스에서 지역 변수 참조
+        Consumer<Integer> test2 = new Consumer<Integer>() {
+            @Override
+            public void accept(Integer integer) {
+                int baseNumber = 90;
+                System.out.println("익명 클래스에서 지역 변수 참조 : " + (integer + baseNumber));
+            }
+        };
+        test2.accept(10);
+
+        // 내부 클래스에서 지역 변수 참조
+        class LocalClass{
+            void printBaseNumber(int value){
+                int baseNumber = 90;
+                System.out.println("내부(로컬) 클래스에서 지역 변수 참조 : " + (value + baseNumber));
+            }
+        }
+        LocalClass test3 = new LocalClass();
+        test3.printBaseNumber(10);
+    }
+```
+
+- 실행 결과는??
+
+
 # **예제** [출처](https://jeong-pro.tistory.com/212)
 ```java
     List<List<String>> persons = Arrays.asList(
