@@ -85,3 +85,5 @@ private static int countFindString(String source , String target) {
 
 // 좋아 5
 ```
+
+# ✋[자바 8 Stream API 사용 시 주의사항](https://hamait.tistory.com/547)
