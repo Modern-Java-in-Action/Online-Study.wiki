@@ -16,13 +16,17 @@
 - [CHAP 07 - 병렬 데이터 처리와 성능 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP07)
 - [CHAP 08 - 컬렉션 API 개선 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP08)
 
-## 5주차
-- [CHAP 09 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09)
-- [CHAP 10 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10)
+## 5주차 - 문제풀이
+- [?~?장 문제풀이 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/QUIZ-1)
+- [?~?장 문제풀이 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/QUIZ-2)
 
-## 6주차
-- [CHAP 11 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11)
-- [CHAP 12 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
+# 6주차 
+- [CHAP 09 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09)
+- [CHAP 10 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10)
+
+## 7주차
+- [CHAP 11 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11)
+- [CHAP 12 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
 
 
 
