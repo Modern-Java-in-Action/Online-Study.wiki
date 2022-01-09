@@ -17,7 +17,7 @@
 - [CHAP 08 - 컬렉션 API 개선 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP08)
 
 ## 5주차 - 문제풀이
-- [?~?장 문제풀이 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/QUIZ-1)
+- [스트림 (4,5,6장) 문제풀이 @양지웅](https://receptive-tempo-0e5.notion.site/2676eec0707749aa9e6bdb6f9bfd6151)
 - [?~?장 문제풀이 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/QUIZ-2)
 
 # 6주차 
