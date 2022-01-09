@@ -105,9 +105,62 @@
 
 ```
 
+***
+
+# 람다 조합 Comparator , Predicate
+
+```java
+public class ClassForStreamAPIPractice {
+    private Integer id;
+    private String title;
+    private boolean closed;
+}
+
+        Comparator<ClassForStreamAPIPractice> idASC = (o1 , o2) -> o1.getId().compareTo(o2.getId());
+
+        List<ClassForStreamAPIPractice> list = new ArrayList<>();
+        list.add(new ClassForStreamAPIPractice(10 , "H" , false));
+        list.add(new ClassForStreamAPIPractice(10 , "A" , true));
+        list.add(new ClassForStreamAPIPractice(50 , "B" , true));
+        list.add(new ClassForStreamAPIPractice(20 , "G" , true));
+        list.add(new ClassForStreamAPIPractice(90 , "D" , false));
+        list.add(new ClassForStreamAPIPractice(80 , "E" , false));
+        list.add(new ClassForStreamAPIPractice(20 , "C" , false));
+        list.add(new ClassForStreamAPIPractice(50 , "F" , true));
+        list.add(new ClassForStreamAPIPractice(50 , "AA" , true));
+        list.add(new ClassForStreamAPIPractice(30 , "BB" , true));
+        list.add(new ClassForStreamAPIPractice(40 , "CC" , true));
+        list.add(new ClassForStreamAPIPractice(70 , "GG" , true));
+        list.add(new ClassForStreamAPIPractice(20 , "EE" , true));
+
+        System.out.println("id 별로 정렬");
+        list.sort(Comparator.comparing(ClassForStreamAPIPractice::getId));
+        list.forEach(System.out::println);
+
+        System.out.println("id 내림차순 정렬 , id가 같다면 title 오름차순 정렬");
+        list.sort(idASC.reversed().thenComparing(ClassForStreamAPIPractice::getTitle));
+        list.forEach(System.out::println);
+
+        System.out.println("title 길이가 2이상이고 , 마감된것들 필터 , id 별로 정렬");
+        Predicate<ClassForStreamAPIPractice> titleLength = (e -> e.getTitle().length() >= 2);
+        Predicate<ClassForStreamAPIPractice> titleLengthAndClose = titleLength.and(ClassForStreamAPIPractice::isClosed);
+        List<ClassForStreamAPIPractice> result1 = list.stream()
+                                                        .filter(titleLengthAndClose)
+                                                        .sorted(idASC)
+                                                        .collect(Collectors.toList());
+        result1.forEach(System.out::println);
+
+        System.out.println("title 길이가 2미만");
+        List<ClassForStreamAPIPractice> result2 = list.stream()
+                .filter(titleLength.negate())
+                .collect(Collectors.toList());
+        result2.forEach(System.out::println);
+```
+
+
+***
 
 # 람다 표현식 , 익명 클래스 , 내부 클래스 지역 변수 참조
-
 
 ## 1.
 
