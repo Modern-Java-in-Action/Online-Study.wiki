@@ -98,7 +98,7 @@
 ```java
     Comparator<Apple> c1 = 
                     (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
-    Comparator<Apple , Apple> c2 = 
+    ToIntBiFunction<Apple , Apple> c2 = 
                     (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
     BiFunction<Apple , Apple , Integer> c3 = 
                     (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
