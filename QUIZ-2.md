@@ -1,3 +1,111 @@
+# 생성자 참조
+
+```java
+    @FunctionalInterface
+    public interface TriFunction<T , U , V , R> {
+        R get(T t, U u, V v);
+    }
+
+    class Apple{
+        int weight;
+        Color color;
+        String status;
+        int objectHashCode = this.hashCode();
+
+        public Apple() {
+        }
+        public Apple(int weight) {
+            this.weight = weight;
+        }
+        public Apple(int weight, Color color) {
+            this.weight = weight;
+            this.color = color;
+        }
+        public Apple(int weight, String status) {
+            this.weight = weight;
+            this.status = status;
+        }
+        public Apple(int weight, Color color, String status) {
+            this.weight = weight;
+            this.color = color;
+            this.status = status;
+        }
+
+        @Override
+        public String toString() {
+            return "Apple{" +
+                    "weight=" + weight +
+                    ", color='" + color + '\'' +
+                    ", status='" + status + '\'' +
+                    ", objectHashCode=" + objectHashCode +
+                    '}';
+        }
+        public enum Color {GREEN , RED , YELLOW}
+    }
+
+    class Main {
+        public static void main(String[] args) throws Exception {
+            run();
+
+            Supplier<Apple> supplier1 = Apple::new;
+            System.out.println(supplier1.get());
+
+            Supplier<Apple> supplier2 = () -> new Apple();
+            System.out.println(supplier2.get());
+
+            Function<Integer , Apple> function1 = Apple::new;
+            System.out.println(function1.apply(11));
+
+            List<Integer> weights = Arrays.asList(21 , 22 , 23 , 24 , 25);
+            List<Apple> apples = map(weights , function1);
+            apples.forEach(System.out::println);
+
+            BiFunction<Integer , Apple.Color, Apple> biFunction1 = Apple::new;
+            System.out.println(biFunction1.apply(31 , Apple.Color.GREEN));
+
+            BiFunction<Integer , String , Apple> biFunction2 = Apple::new;
+            System.out.println(biFunction2.apply(41 , "GOOD"));
+
+            TriFunction<Integer , Apple.Color , String , Apple> triFunction1 = Apple::new;
+            System.out.println(triFunction1.get(51 , Apple.Color.RED , "BAD"));
+
+    //        Apple{weight=0, color='null', status='null', objectHashCode=1854731462}
+    //        Apple{weight=0, color='null', status='null', objectHashCode=214126413}
+    //        Apple{weight=11, color='null', status='null', objectHashCode=1867750575}
+    //        Apple{weight=21, color='null', status='null', objectHashCode=2046562095}
+    //        Apple{weight=22, color='null', status='null', objectHashCode=1342443276}
+    //        Apple{weight=23, color='null', status='null', objectHashCode=769287236}
+    //        Apple{weight=24, color='null', status='null', objectHashCode=1587487668}
+    //        Apple{weight=25, color='null', status='null', objectHashCode=1199823423}
+    //        Apple{weight=31, color='GREEN', status='null', objectHashCode=1896277646}
+    //        Apple{weight=41, color='null', status='GOOD', objectHashCode=1702297201}
+    //        Apple{weight=51, color='RED', status='BAD', objectHashCode=1296064247}
+
+        }
+
+        public static List<Apple> map(List<Integer> list , Function<Integer , Apple> f){
+            List<Apple> result = new ArrayList<>();
+            for(Integer i : list){
+                result.add(f.apply(i));
+            }
+            return result;
+        }
+    }
+```
+
+- ✋ 같은 람다 , 다른 함수형 인터페이스
+
+```java
+    Comparator<Apple> c1 = 
+                    (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
+    Comparator<Apple , Apple> c2 = 
+                    (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
+    BiFunction<Apple , Apple , Integer> c3 = 
+                    (Apple a1 , Apple a2) -> a1.getWeight().compareTo(a2.getWeight());
+
+```
+
+
 # 람다 표현식 , 익명 클래스 , 내부 클래스 지역 변수 참조
 
 
