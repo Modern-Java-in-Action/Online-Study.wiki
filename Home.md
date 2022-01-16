@@ -21,8 +21,8 @@
 - [?~?장 문제풀이 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/QUIZ-2)
 
 # 6주차 
-- [CHAP 09 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09)
-- [CHAP 10 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10)
+- [CHAP 09 - 리팩토링, 테스팅, 디버깅 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP09)
+- [CHAP 10 - 람다를 이용한 도메인 전용 언어 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP10)
 
 ## 7주차
 - [CHAP 11 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11)
