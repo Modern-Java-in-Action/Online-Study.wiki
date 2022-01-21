@@ -26,7 +26,7 @@
 
 ## 7주차
 - [CHAP 11 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP11)
-- [CHAP 12 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
+- [CHAP 12 - 새로운 날짜와 시간 API @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
 
 ## 8주차
 
