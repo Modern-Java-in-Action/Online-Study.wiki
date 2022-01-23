@@ -131,6 +131,8 @@ public class Insurance2 {
 
 > 모든 null 참조를 Optional로 대치하는 것 은 바람직하지 않다. Optional의 역할은 더 이해하기 쉬운 API를 설계하도록 돕는 것이다. 즉, 메서드의 시그니처만 보고도 선택형값인지 여부를 구별할 수 있다.
 
+# 11.3 Optional 적용 패턴
+
 ## Optional 객체 만들기
 
 Optional로 감싼 값을 실제로 어떻게 사용할 수 있을까? 일단, Optional 객체를 만들어보자.
@@ -261,3 +263,218 @@ System.out.println(getCarInsuranceNames(personList)); // [a, b, c]
 ```
 
 Optional에서 stream 메서드를 제공하지 않았다면, Optional의 isPresent 메서드를 사용해 가며, 직접 처리해줘야하는 번거로움이 있었을것이다. (옵셔널에 스트림 생겨서 좋다!)
+
+## 디폴트 액션과 Optional 언랩
+
+- Optional unwrap 방법들 
+  - orElse("디폴트값"): 값이 없을때 기본값 제공.
+  - get(): 값 바로 제공. 값이 없다면, NoSuchElementException. 그러니 조심 사용.
+  - orElseGet(): 값이 없을때만, Supplier가 실행. Optional이 비어있을 때만 기본값을 생성하고 싶을때 사용.
+  - orElseThrow(): get과 비슷
+  - ifPresent(): 값이 존재할 때 인수로 넘겨준 동작을 실행. 없으면 실행 x.
+  - ifPresentOrElse(): Optional이 비었을 때 실행할 수 있는 Runnable을 인수로 받는다는 점만 ifPresent와 다르다.
+
+```java
+// ifPresentOrElse 예시
+Optional<Integer> op = Optional.empty();
+try {
+    op.ifPresentOrElse(
+        (value) -> {
+            System.out.println( "Value is present, its: " + value);
+        },
+        () -> {
+            System.out.println("Value is empty");
+        });
+} catch (Exception e) {
+    System.out.println(e);
+}
+// 결과: Value is empty
+```
+
+## 두 Optional 합치기
+
+복잡한 비즈니스 로직 가정: 가장 보험료 저렴한 회사 찾기
+
+```java
+// 사람에 따라 보험료 다를테니,
+// 가장 저렴한 보험료 찾기
+public Insurance findCheapestInsurance(Person person, Car car) {
+    // 로직: 다양한 보험회사가 제공하는 서비스 조회 후 모든 결과 데이터 비교
+    return cheapestCompany;
+}
+```
+
+Optional<Insurance>를 반환하는 버전을 구현해야 할때
+
+```java
+// 아래 구현 코드는 null 확인 코드와 크게 다른 점이 없다.
+// 퀴즈: 개선해 보자
+public Optional<Insurance> nullSafeFindCheapestInsurance (
+ 	   Optional<Person> person, Optional<Car> car) {
+    if (person.isPresent() && car.isPresent()) {
+        return Optional.of(findCheapestInsurance(person.get(), car.get()));
+    } else {
+        return Optional.empty();
+    }
+}
+```
+
+# 퀴즈 
+
+Optional 언랩하지 않고 두 Optional 합치기
+
+정답
+
+```java
+public Optional<Insurance> nullSafeFindCheapestInsurance(
+    Optional<Person> person, Optional<Car> car) {
+    return person.flatMap(p -> car.map(c -> findCheapestInsurance(p, c)));
+}
+```
+
+##  필터링 
+
+객체의 메서드 호출해서 어떤 프로퍼티를 확인해야 할 때가 있다. 
+
+```java
+// 보험회사 이름 CambridgeInsurance인지 확인 
+Insurance insurance = ...;
+if(insurance != null && "CambridgeInsurance".equals(insurance.getName())){
+    System.out.println("ok");
+}
+```
+
+filter 사용: 조건에 맞으면 값을 반환하고 그렇지 않으면 빈 Optional 객체를 반환
+
+```java
+// Optional으로 재구현 
+Optional<Insurance> optInsurance = ...;
+optInsurance.filter(insurance ->
+                    "CambridgeInsurance".equals(insurance.getName()))
+    .ifPresent(x -> System.out.println("ok"));]
+```
+
+# 퀴즈
+
+Optional filtering
+
+특정 나이 이상 되는 사람들이 가입한 보험을 찾아와 보자. (minAge 이상 일때만)
+
+```java
+public String getCarInsuranceName(Optional<Person> person, int minAge)
+```
+
+정답 
+
+```java
+public String getCarInsuranceName(Optional<Person> person, int minAge) {
+    return person.filter(p -> p.getAge() >= minAge)
+        .flatMap(Person::getCar)
+        .flatMap(Car::getInsurance)
+        .map(Insurance::getName)
+        .orElse("Unknown");
+}
+```
+
+# 11.4 Optional을 사용한 실용 예제
+
+기존의 코드를 재구현하는데 도움이 되는 다양한 기법을 확인해보자.
+
+## 잠재적으로 null이 될 수 있는 대상을 Optional로 감싸기
+
+```java
+Object value = map.get("key");
+// ------------------------------------
+// get의 시그니처를 고칠 순 없지만, 받은값을 감쌀 수 있다. 
+Optional<Object> value = Optional.ofNullable(map.get("key"));
+```
+
+## 예외와 Optional 클래스
+
+- Integer.parseInt()는 값을 제공할 수 없을 때 null을 반환하는 대신 예외를 발생시킨다.
+  - e.g. Integer.parseInt("hello") -> NumberFormatException 에러
+
+```java
+// 이와 같은 유틸리티 클래스르 많이 만들자!
+public static Optional<Integer> stringToInt(String s) {
+    try {
+        return Optional.of(Integer.parseInt(s));
+    } catch (NumberFormatException e) {
+        return Optional.empty();
+    }
+}
+
+// stringToInt("hello") -> 에러 나지 않는다. 옵셔널의 empty를 받는다.
+```
+
+## 기본형 Optional을 사용하지 말아야 하는 이유
+
+- Optionallnt, OptionalLong, OptionalDouble은 사용 자제하기.
+  - map, flatMap,filter 등을 지원하지 않는다.
+  - 기본형은 기존 Optional 혼용 사용 불가
+    - 예, OptionalInt를 반환한다면 이를 다른 Optional 의 flatMap에 메서드 참조로 전달할 수 없다.
+
+## 응용
+
+실제 업무에서 어떻게 사용하는지 보자. 
+
+```java
+// 프로그램 설정 인수로 프로퍼티 전달 예제 
+// 키를 주고 안에 값이 양수인것만 값을 가져오자. otherwise 0
+@Test
+public void testMap() {
+    Properties props = new Properties();
+    props.setProperty("a", "5");
+    props.setProperty("b", "true");
+    props.setProperty("c", "-3");
+
+    assertEquals(5, readDurationImperative(props, "a"));
+    assertEquals(0, readDurationImperative(props, "b"));
+    assertEquals(0, readDurationImperative(props, "c"));
+    assertEquals(0, readDurationImperative(props, "d"));
+}
+
+public static int readDurationImperative(Properties props, String name) {
+    String value = props.getProperty(name);
+    if (value != null) {
+        try {
+            int i = Integer.parseInt(value);
+            if (i > 0) { // 양수 인지 확인 
+                return i;
+            }
+        } catch (NumberFormatException nfe) { // 숫자 아닐 경우 
+        }
+    }
+    return 0;
+}
+```
+
+# 퀴즈 
+
+유틸리티 메서드를 이용해, 위 코드를 개선해보자.
+
+Optional로 프로퍼티에서 지속 시간 읽기
+
+```java
+@Test
+public void testMap() {
+    Properties props = new Properties();
+    props.setProperty("a", "5");
+    props.setProperty("b", "true");
+    props.setProperty("c", "-3");
+
+    assertEquals(5, readDurationWithOptional(props, "a"));
+    assertEquals(0, readDurationWithOptional(props, "b"));
+    assertEquals(0, readDurationWithOptional(props, "c"));
+    assertEquals(0, readDurationWithOptional(props, "d"));
+}
+
+public static int readDurationWithOptional(Properties props, String name) {
+    return Optional.ofNullable(props.getProperty(name))
+        .flatMap(OptionalUtility::stringToInt)
+        .filter(i -> i > 0)
+        .orElse(0);
+}
+```
+
+
