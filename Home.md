@@ -29,7 +29,7 @@
 - [CHAP 12 - 새로운 날짜와 시간 API @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
 
 ## 8주차
-- [CHAP 13 - 디폴트 메서드 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP13)
+- [CHAP 13 - 디폴트 메서드 @양지웅](https://receptive-tempo-0e5.notion.site/328d0547317e4a3a9f279130a452d4f9)
 - [CHAP 14 - 자바 모듈 시스템 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP14)
 
 ## 8주차
