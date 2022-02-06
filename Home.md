@@ -29,4 +29,5 @@
 - [CHAP 12 - 새로운 날짜와 시간 API @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12)
 
 ## 8주차
-
+- [CHAP 13 @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP13)
+- [CHAP 14 - 스트림 소개 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP14)
