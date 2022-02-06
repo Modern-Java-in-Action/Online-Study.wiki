@@ -13,5 +13,5 @@
 - [CHAP12](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP12) (새로운 날짜와 시간 API)
 - [CHAP13](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP14) (디폴트 메서드)
 - [CHAP14](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) (자바 모듈 시스템)
-- [CHAP15](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) (CompletetableFuture와 리액티브 프로그래밍 컨셉의 기초)
-- [CHAP16](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP17) (CompletetableFuture: 안정적 비동기 프로그래밍)
+- [CHAP15](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) (CompletetableFuture와 리액티브 프로그래밍 컨셉의 기초)
+- [CHAP16](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) (CompletetableFuture: 안정적 비동기 프로그래밍)
