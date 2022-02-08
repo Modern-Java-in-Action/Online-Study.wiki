@@ -34,4 +34,4 @@
 
 ## 8주차
 - [CHAP 15 - 개선된 자바 동시성 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) 
-- [CHAP 16 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) 
+- [CHAP 16 - CompletableFuture: 안정적 비동기 프로그래밍 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) 
