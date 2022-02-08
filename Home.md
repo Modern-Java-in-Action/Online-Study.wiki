@@ -33,5 +33,5 @@
 - [CHAP 14 - 자바 모듈 시스템 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP14)
 
 ## 8주차
-- [CHAP 15  @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) 
+- [CHAP 15 - 개선된 자바 동시성 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) 
 - [CHAP 16 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) 
