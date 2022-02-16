@@ -32,6 +32,10 @@
 - [CHAP 13 - 디폴트 메서드 @양지웅](https://receptive-tempo-0e5.notion.site/328d0547317e4a3a9f279130a452d4f9)
 - [CHAP 14 - 자바 모듈 시스템 @정현준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP14)
 
-## 8주차
+## 9주차
 - [CHAP 15 - 개선된 자바 동시성 @김형준](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) 
 - [CHAP 16 - CompletableFuture: 안정적 비동기 프로그래밍 @김민성](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) 
+
+## 10주차
+- [CHAP 17 - @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP17) 
+- [CHAP 18 - @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP18) 
