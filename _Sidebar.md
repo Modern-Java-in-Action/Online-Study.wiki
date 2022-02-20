@@ -15,3 +15,5 @@
 - [CHAP14](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) (자바 모듈 시스템)
 - [CHAP15](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP15) (CompletetableFuture와 리액티브 프로그래밍 컨셉의 기초)
 - [CHAP16](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) (CompletetableFuture: 안정적 비동기 프로그래밍)
+- [CHAP17](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP17) (리액티브 프로그래밍)
+- [CHAP18](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP18) (함수형 관점으로 생각하기)
