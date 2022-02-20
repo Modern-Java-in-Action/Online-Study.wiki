@@ -38,7 +38,7 @@
 
 ## 10주차
 - [CHAP 17 - 리액티브 프로그래밍 @김유철](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP17) 
-- [CHAP 18 - @양지웅](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP18) 
+- [CHAP 18 - 함수형 관점으로 생각하기@양지웅](https://receptive-tempo-0e5.notion.site/5fd88517b04c4bef9eeed4fbfbb6e798) 
 
 ## 11주차
 - [CHAP 19 - @](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP19) 
