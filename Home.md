@@ -41,7 +41,7 @@
 - [CHAP 18 - 함수형 관점으로 생각하기@양지웅](https://receptive-tempo-0e5.notion.site/5fd88517b04c4bef9eeed4fbfbb6e798) 
 
 ## 11주차
-- [CHAP 19 - @](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP19) 
+- [CHAP 19 함수형 프로그래밍 기법 @박태영](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP19) 
 - [CHAP 20 - @](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP20) 
 
 ## 마지막 주
