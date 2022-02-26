@@ -79,7 +79,7 @@ convertCtoF.applyAsDouble(1000);
 
 ### 19.2.2 트리 예제
 
-![](../../../img/functional_diagram.png_2.png)
+![](https://user-images.githubusercontent.com/20028607/155853505-8bc8d86b-ee39-4a7f-b30d-cd1eaac6fa5a.png)
 
 
 
