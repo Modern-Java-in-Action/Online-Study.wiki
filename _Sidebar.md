@@ -17,3 +17,6 @@
 - [CHAP16](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP16) (CompletetableFuture: 안정적 비동기 프로그래밍)
 - [CHAP17](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP17) (리액티브 프로그래밍)
 - [CHAP18](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP18) (함수형 관점으로 생각하기)
+- [CHAP19](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP19) (함수형 프로그래밍 기법)
+- [CHAP20](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP20) (OOP와 FP의 조화 : 자바와 스칼라 비교)
+- [CHAP21](https://github.com/Modern-Java-in-Action/Online-Study/wiki/CHAP21) (결론 그리고 자바의 미래)
